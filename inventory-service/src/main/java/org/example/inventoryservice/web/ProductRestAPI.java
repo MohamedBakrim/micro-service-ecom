@@ -21,11 +21,11 @@ public class ProductRestAPI {
     }
     @GetMapping("/products/{id}")
     public Product findById(@PathVariable (name = "id")Long id) {
-        return productRepository.findById(String.valueOf(id)).get();
+        return productRepository.findById(id).get();
     }
     @DeleteMapping("/products/{id}")
     public void deleteById(@PathVariable (name = "id") Long id) {
-        productRepository.deleteById(String.valueOf(id));
+        productRepository.deleteById(id);
     }
 
 }

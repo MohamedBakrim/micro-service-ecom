@@ -1,23 +1,13 @@
 package com.example.customerservice.dto;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Table;
-import lombok.*;
-import org.springframework.data.annotation.Id;
+import lombok.Data;
 
-@NoArgsConstructor
-@AllArgsConstructor
-@Getter
-@Setter
+/**
+ * Plain DTO mirroring the {@code Customer} entity payload.
+ * Deliberately NOT a JPA entity — mapping is done by {@code CustomerMapper}.
+ */
 @Data
-@Entity
-@Table(name = "customers")
 public class CustomerDto {
-    @jakarta.persistence.Id
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String firstName;
     private String lastName;
