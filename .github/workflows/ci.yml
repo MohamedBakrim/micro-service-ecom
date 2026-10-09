@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    name: Build ${{ matrix.module }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        module:
+          - customer-service
+          - inventory-service
+          - bulling-service
+          - config-service
+          - emsi-bot
+          - spring-kafka
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Compile ${{ matrix.module }} with its Maven wrapper
+        working-directory: ${{ matrix.module }}
+        run: .\mvnw.cmd -DskipTests compile
